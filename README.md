@@ -11,7 +11,7 @@
 
 <p align="center">
   <strong>macOS 15 or later · Apple silicon</strong><br>
-  <a href="https://github.com/nixuuu/audio-recorder-releases/releases">Releases</a> ·
+  <a href="https://github.com/nixuuu/audio-recorder-releases/releases/latest">Download for macOS</a> ·
   <a href="#install">Install</a> ·
   <a href="#your-first-recording">First recording</a> ·
   <a href="#updates">Updates</a>
@@ -30,7 +30,7 @@ In the **Studio interview** example above, the host’s microphone passes throug
 
 ## Install
 
-1. Open [Releases](https://github.com/nixuuu/audio-recorder-releases/releases). If the list is empty, the first public build is still in preparation.
+1. Open the [latest release](https://github.com/nixuuu/audio-recorder-releases/releases/latest).
 2. Under **Assets**, download the ZIP ending in `-macos-arm64.zip`. GitHub’s **Source code** archives contain this guide and its images.
 3. Unzip the download, move **Audio Recorder.app** to **Applications** and open it.
 
