@@ -14,6 +14,7 @@
   <a href="https://github.com/nixuuu/audio-recorder-releases/releases/latest">Download for macOS</a> ·
   <a href="#install">Install</a> ·
   <a href="#your-first-recording">First recording</a> ·
+  <a href="#recordings-library">Recordings library</a> ·
   <a href="#updates">Updates</a>
 </p>
 
@@ -61,6 +62,18 @@ Choose **New session**, add an **Input** and a **File Recorder**, then drag a co
 </p>
 
 Use **Sessions** to switch between setups or run several at once. Choose **… → Export session…** to share a setup, then **Import…** on the other Mac. The JSON file includes modules, connections and settings. It excludes recordings, but may contain app names, device names and folder paths. Review it before sharing.
+
+## Recordings library
+
+Press **⌘L** or click **Library** in Sessions. Search by recording title, session, app, tag or marker note. Click a star to save a favorite. Use **…** to edit tags, rename a recording or reveal it in Finder. Deleting a session keeps its recordings in the library.
+
+![Recordings library playing a studio interview at 1.25× with numbered markers and a loop from 12 to 30 seconds](assets/recordings.png)
+
+To review part of an interview, select the recording and press **Space**. Click the waveform where the passage starts and set **A**, then set **B** at the end. The player repeats the highlighted section until you click **×**.
+
+- Use **−5 s** and **+5 s** to jump through a take. Zoom up to 64× and scroll across the waveform.
+- Click **+ Marker** to bookmark a position, add a note with the pencil and click a numbered flag to jump back.
+- Adjust playback speed from 0.5× to 2×. This changes pitch too. Click the speed value to reset it to 1×.
 
 ## Updates
 
