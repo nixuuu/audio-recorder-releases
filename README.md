@@ -38,7 +38,23 @@ Allow **Microphone** access for hardware inputs and **Screen & System Audio Reco
 
 ## Your first recording
 
-Choose **New session**, add an **Input** and a **File Recorder**, then drag a connection between their ports. Select the recorder to choose a format and folder. Press **Start**, speak a few words, then press **Stop** and open **Takes**.
+### Quick Record
+
+Click the waveform in the Mac menu bar or choose **Audio Recorder → Quick Record…**. Select **Microphone**, **System Audio**, **Microphone + System Audio** or a running **Application**. Recording starts immediately using the format and folder in Settings.
+
+Choose **Pause** to leave a break out of the file. Inputs, meters and monitoring stay live. **Resume** continues the same take. Choose **Stop** to save, then open the session in **Sessions** to play it back.
+
+![Paused Quick Record session with the microphone and system audio connected to a limiter and a stereo WAV recorder](assets/quick-record.png)
+
+The menu bar shows elapsed time for one session or the number of active sessions. Closing the windows leaves recording active. Enable **Open Menu with ⌃⌥⌘R** to open the menu from another app.
+
+<p align="center">
+  <img src="assets/paused.png" width="700" alt="Paused session with a frozen timer and Resume and Stop controls">
+</p>
+
+### Custom sessions
+
+Choose **New session**, add an **Input** and a **File Recorder**, then drag a connection between their ports. Select the recorder to choose a format and folder. Press **Start**, speak a few words, then press **Stop** and open **Takes**. Choose **… → Add to Favorites** on a session card to start that setup from the menu bar.
 
 <p align="center">
   <img src="assets/sessions.png" width="700" alt="Light Sessions window with five saved setups and individual Start buttons">
