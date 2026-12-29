@@ -5,13 +5,13 @@
 <h1 align="center">Audio Recorder</h1>
 
 <p align="center">
-  Record one app, your microphone, or everything playing on your Mac.<br>
+  Record one app, your microphone, or the system mix on Mac or Windows.<br>
   Save separate tracks and a mix in a single take.
 </p>
 
 <p align="center">
-  <strong>macOS 15 or later · Apple silicon</strong><br>
-  <a href="https://github.com/nixuuu/audio-recorder-releases/releases/latest">Download for macOS</a> ·
+  <strong>macOS 15+ (Apple silicon) · Windows 11 (x64)</strong><br>
+  <a href="https://github.com/nixuuu/audio-recorder-releases/releases/latest">Download the latest release</a> ·
   <a href="#install">Install</a> ·
   <a href="#your-first-recording">First recording</a> ·
   <a href="#recordings-library">Recordings library</a> ·
@@ -32,23 +32,28 @@ In the **Studio interview** example above, the host’s microphone passes throug
 
 ## Install
 
-1. Open the [latest release](https://github.com/nixuuu/audio-recorder-releases/releases/latest).
-2. Under **Assets**, download the ZIP ending in `-macos-arm64.zip`. GitHub’s **Source code** archives contain this guide and its images.
-3. Unzip the download, move **Audio Recorder.app** to **Applications** and open it.
+Open the [latest release](https://github.com/nixuuu/audio-recorder-releases/releases/latest) and choose the ZIP for your computer under **Assets**.
 
-Allow **Microphone** access for hardware inputs and **Screen & System Audio Recording** access for app or system audio. You can revisit both in **System Settings → Privacy & Security**.
+| Platform | Download | Installation |
+| --- | --- | --- |
+| macOS 15 or later, Apple silicon | `-macos-arm64.zip` | Unzip the file, move **Audio Recorder.app** to **Applications** and open it. |
+| Windows 11, x64 | `-windows-x64.zip` | Extract the whole ZIP to a writable local folder. Keep **Licenses** beside **Audio Recorder.exe** and run the app as a standard user. |
+
+**Windows** may show an unknown publisher warning because the EXE has no Authenticode signature. The standalone EXE, XML and JSON assets serve the in-app updaters. GitHub’s **Source code** archives contain this guide and its images.
+
+On **macOS**, allow **Microphone** access for hardware inputs and **Screen & System Audio Recording** for app or system audio in **System Settings → Privacy & Security**. On **Windows**, allow desktop apps to access the microphone in **Settings → Privacy & security → Microphone**.
 
 ## Your first recording
 
 ### Quick Record
 
-Click the waveform in the Mac menu bar or choose **Audio Recorder → Quick Record…**. Select **Microphone**, **System Audio**, **Microphone + System Audio** or a running **Application**. Recording starts immediately using the format and folder in Settings.
+On Windows, open **Sessions → Quick Record**. On Mac, click the waveform in the menu bar or choose **Audio Recorder → Quick Record…**. Select **Microphone**, **System Audio**, **Microphone + System Audio** or a running **Application**. Recording starts immediately using the format and folder in Settings.
 
 Choose **Pause** to leave a break out of the file. Inputs, meters and monitoring stay live. **Resume** continues the same take. Choose **Stop** to save, then open the session in **Sessions** to play it back.
 
 ![Paused Quick Record session with the microphone and system audio connected to a limiter and a stereo WAV recorder](assets/quick-record.png)
 
-The menu bar shows elapsed time for one session or the number of active sessions. Closing the windows leaves recording active. Enable **Open Menu with ⌃⌥⌘R** to open the menu from another app.
+On Mac, the menu bar shows elapsed time for one session or the number of active sessions. Closing the windows leaves recording active. Enable **Open Menu with ⌃⌥⌘R** to open the menu from another app.
 
 <p align="center">
   <img src="assets/paused.png" width="700" alt="Paused session with a frozen timer and Resume and Stop controls">
@@ -56,17 +61,17 @@ The menu bar shows elapsed time for one session or the number of active sessions
 
 ### Custom sessions
 
-Choose **New session**, add an **Input** and a **File Recorder**, then drag a connection between their ports. Select the recorder to choose a format and folder. Press **Start**, speak a few words, then press **Stop** and open **Takes**. Choose **… → Add to Favorites** on a session card to start that setup from the menu bar.
+Choose **New session**, add an **Input** and a **File Recorder**, then drag a connection between their ports. Select the recorder to choose a format and folder. Press **Start**, speak a few words, then press **Stop** and open **Takes**. On Mac, choose **… → Add to Favorites** on a session card to start that setup from the menu bar.
 
 <p align="center">
   <img src="assets/sessions.png" width="700" alt="Light Sessions window with five saved setups and individual Start buttons">
 </p>
 
-Use **Sessions** to switch between setups or run several at once. Choose **… → Export session…** to share a setup, then **Import…** on the other Mac. The JSON file includes modules, connections and settings. It excludes recordings, but may contain app names, device names and folder paths. Review it before sharing.
+Use **Sessions** to switch between setups or run several at once. Choose **… → Export session…** to share a setup, then **Import…** on the other computer. The JSON file includes modules, connections and settings. It excludes recordings, but may contain app names, device names and folder paths. Review it before sharing.
 
 ## Recordings library
 
-Press **⌘L** or click **Library** in Sessions. Search by recording title, session, app, tag or marker note. Click a star to save a favorite. Use **…** to edit tags, rename a recording or reveal it in Finder. Deleting a session keeps its recordings in the library.
+Press **⌘L** on Mac or **Ctrl+L** on Windows, or click the cassette icon in **Sessions**. Search by recording title, session, app, tag or marker note. Click a star to save a favorite. Use **…** to edit tags, rename a recording or show it in Finder or File Explorer. Deleting a session keeps its recordings in the library.
 
 ![Recordings library playing a studio interview at 1.25× with numbered markers and a loop from 12 to 30 seconds](assets/recordings.png)
 
@@ -86,10 +91,15 @@ Select a take in **Library** and press **E**. Drag across the waveform to select
 
 ![Recording editor looping a passage with the Studio Gain example VST3 effect below the waveform](assets/recording-editor.png)
 
-Studio Gain illustrates how an installed plug-in appears. Use trusted Apple silicon VST3 effects with stereo input and output at 48 kHz. Plug-ins have your file access.
+Studio Gain illustrates how an installed plug-in appears. Use trusted VST3 effects with stereo input and output at 48 kHz. Choose Apple silicon plug-ins on Mac and x64 plug-ins on Windows. Plug-ins have your file access.
 
-The library saves your edits and keeps playing the original file. Keep that file available. To share the edited audio, press **⌘E** and export the full edit or the selection as a new WAV, FLAC or Ogg Opus file.
+The library saves your edits and keeps playing the original file. Keep that file available. To share the edited audio, press **⌘E** on Mac or **Ctrl+E** on Windows and export the full edit or the selection as a new WAV, FLAC or Ogg Opus file.
 
 ## Updates
 
-Stop active sessions and wait for the last take to finish saving. Choose **Audio Recorder → Check for Updates…** to look for a new version. The app checks GitHub when you ask. Your recordings and sessions stay on your Mac.
+Stop active sessions, wait for the last take to finish saving and close any recording editors.
+
+- **Mac** — Choose **Audio Recorder → Check for Updates…**.
+- **Windows** — Choose **Sessions → Settings → Check for Updates…**. If an update is available, choose **Download and Restart**.
+
+Audio Recorder checks GitHub when you ask and verifies each update before installing it. Your recordings and sessions stay on your computer.
