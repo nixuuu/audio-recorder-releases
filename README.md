@@ -15,6 +15,7 @@
   <a href="#install">Install</a> ·
   <a href="#your-first-recording">First recording</a> ·
   <a href="#recordings-library">Recordings library</a> ·
+  <a href="#edit-a-recording">Edit a recording</a> ·
   <a href="#updates">Updates</a>
 </p>
 
@@ -74,6 +75,20 @@ To review part of an interview, select the recording and press **Space**. Click 
 - Use **−5 s** and **+5 s** to jump through a take. Zoom up to 64× and scroll across the waveform.
 - Click **+ Marker** to bookmark a position, add a note with the pencil and click a numbered flag to jump back.
 - Adjust playback speed from 0.5× to 2×. This changes pitch too. Click the speed value to reset it to 1×.
+
+## Edit a recording
+
+Select a take in **Library** and press **E**. Drag across the waveform to select a passage. Press **L** to loop it and **Space** to play or pause.
+
+- **Trim** keeps the selection. **Cut** removes it. To silence a cough without changing the timing of the interview, use **Mute**.
+- Add a fade or normalize the peak to −1 dBFS. Press **F** to add gain, a limiter, a compressor, 5-band EQ or speech denoise to the selection or the full recording.
+- Adjust a VST3 effect while the passage plays. **Bypass** lets you compare the sound. Use **Pop out** for a separate window, **Dock** to bring it back and **Close & save** to keep the settings.
+
+![Recording editor looping a passage with the Studio Gain example VST3 effect below the waveform](assets/recording-editor.png)
+
+Studio Gain illustrates how an installed plug-in appears. Use trusted Apple silicon VST3 effects with stereo input and output at 48 kHz. Plug-ins have your file access.
+
+The library saves your edits and keeps playing the original file. Keep that file available. To share the edited audio, press **⌘E** and export the full edit or the selection as a new WAV, FLAC or Ogg Opus file.
 
 ## Updates
 
