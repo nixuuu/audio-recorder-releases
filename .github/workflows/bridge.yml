@@ -1,0 +1,141 @@
+name: Bridge legacy Audio Recorder updates
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Stable upstream tag (vX.Y.Z), or v0.6.1 for a rehearsal
+        required: true
+        type: string
+      publish:
+        description: Publish the first migration release to legacy installations
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: legacy-update-bridge
+  cancel-in-progress: false
+
+jobs:
+  bridge:
+    if: github.repository == 'nixuuu/audio-recorder-releases' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Verify the original assets and optionally publish them unchanged
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          PUBLISH: ${{ toJSON(inputs.publish) }}
+        shell: python3 -I {0}
+        run: |
+          import hashlib, json, os, plistlib, re, subprocess, xml.etree.ElementTree as ET
+          from base64 import b64decode
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          legacy = "nixuuu/audio-recorder-releases"
+          source = "itsoltech/audio-recorder"
+          key = "qnFEEtqFoGavFw+evenfC7Udpmpi1WCXwH6mFI3/z5o="
+          tag, publish = os.environ["TAG"], os.environ["PUBLISH"] == "true"
+          stable = re.compile(r"v(?:0|[1-9][0-9]{0,9})(?:\.(?:0|[1-9][0-9]{0,9})){2}")
+
+          def require(condition, reason):
+              if not condition:
+                  raise SystemExit(reason)
+
+          def version(t):
+              return tuple(map(int, t[1:].split(".")))
+
+          def api(repo, path, *flags):
+              return json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/releases{path}", *flags]))
+
+          def newer(repo):
+              pages = api(repo, "?per_page=100", "--paginate", "--slurp")
+              return [r["tag_name"] for page in pages for r in page
+                      if not r["prerelease"] and stable.fullmatch(r["tag_name"])
+                      and version(r["tag_name"]) > (0, 6, 1)]
+
+          require(stable.fullmatch(tag) and max(version(tag)) <= 0xffffffff, "Expected a canonical vX.Y.Z tag")
+          require(version(tag) > (0, 6, 1) or (tag == "v0.6.1" and not publish), "Publishing requires a tag newer than v0.6.1")
+          destination = legacy if tag == "v0.6.1" else source
+          release = api(source, "/tags/" + tag)
+          require(release["tag_name"] == tag and not release["draft"] and not release["prerelease"], "Expected a public stable release")
+
+          v = tag[1:]
+          mac = f"audio-recorder-{v}-macos-arm64.zip"
+          win = f"audio-recorder-{v}-windows-x64"
+          exe, archive, manifest = win + ".exe", win + ".zip", "windows-x64.json"
+          packages = [mac, archive, exe, manifest]
+          files = packages + ["SHA256SUMS", "appcast.xml"]
+          assets = {a["name"]: a for a in release["assets"]}
+          require(len(release["assets"]) == 6 and set(assets) == set(files), "Unexpected upstream asset set")
+          hashes = {}
+          for name in files:
+              a = assets[name]
+              limit = 256 << 20 if name in (mac, archive, exe) else 16384
+              require(a["state"] == "uploaded" and 0 < a["size"] <= limit, "Unexpected asset size or state")
+              url = f"https://github.com/{source}/releases/download/{tag}/{name}"
+              subprocess.run(["curl", "-fsSL", "--proto", "=https", "--retry", "3",
+                              "--max-filesize", str(a["size"]), "-o", name, url], check=True)
+              hashes[name] = hashlib.sha256(Path(name).read_bytes()).hexdigest()
+              require(Path(name).stat().st_size == a["size"] and a["digest"] == "sha256:" + hashes[name],
+                      "GitHub size or digest mismatch for " + name)
+          checksums = [f"{hashes[name]}  {name}" for name in packages]
+          require(sorted(Path("SHA256SUMS").read_text().splitlines()) == sorted(checksums), "Invalid SHA256SUMS")
+
+          # Ed25519 SubjectPublicKeyInfo prefix followed by the public key pinned by both clients.
+          Path("key.der").write_bytes(bytes.fromhex("302a300506032b6570032100") + b64decode(key))
+          def verify(name, signature):
+              Path("signature").write_bytes(b64decode(signature, validate=True))
+              subprocess.run(["openssl", "pkeyutl", "-verify", "-rawin", "-pubin", "-keyform", "DER",
+                              "-inkey", "key.der", "-sigfile", "signature", "-in", name], check=True)
+
+          envelope = json.loads(Path(manifest).read_bytes())
+          require(set(envelope) == {"payload", "signature"}, "Invalid Windows envelope")
+          payload = b64decode(envelope["payload"], validate=True)
+          Path("payload").write_bytes(payload)
+          verify("payload", envelope["signature"])
+          require(json.loads(payload) == {"app": "dev.audio-recorder.app", "target": "x86_64-pc-windows-msvc",
+                  "version": v, "length": assets[exe]["size"], "sha256": hashes[exe]}, "Invalid Windows manifest")
+          with ZipFile(archive) as z:
+              members = [n for n in z.namelist() if not re.fullmatch(r"Licenses/[A-Za-z0-9_.-]+", n)]
+              require(members == ["Audio Recorder.exe"] and z.getinfo(members[0]).file_size == assets[exe]["size"]
+                      and z.read(members[0]) == Path(exe).read_bytes(), "Windows ZIP does not match signed EXE")
+
+          body, marker, trailer = Path("appcast.xml").read_bytes().rpartition(b"<!-- sparkle-signatures:\n")
+          sig = re.fullmatch(rb"edSignature: (\S+)\nlength: ([0-9]+)\n-->\n?", trailer)
+          require(marker and sig and int(sig[2]) == len(body), "Invalid Sparkle signature trailer")
+          Path("payload").write_bytes(body)
+          verify("payload", sig[1])
+          ns = "{http://www.andymatuschak.org/xml-namespaces/sparkle}"
+          channel, = ET.fromstring(body).findall("channel")
+          item, = channel.findall("item")
+          enclosure, = item.findall("enclosure")
+          base = f"https://github.com/{destination}/releases"
+          require(channel.findtext(ns + "bundleIdentifier") == "dev.audio-recorder.app" and item.findtext(ns + "version") == v
+                  and enclosure.get("url") == f"{base}/download/{tag}/{mac}"
+                  and enclosure.get("length") == str(assets[mac]["size"]), "Incorrect signed Sparkle release")
+          verify(mac, enclosure.attrib[ns + "edSignature"])
+          with ZipFile(mac) as z:
+              info = plistlib.loads(z.read("Audio Recorder.app/Contents/Info.plist"))
+              require(info["CFBundleVersion"] == v and info["CFBundleIdentifier"] == "dev.audio-recorder.app"
+                      and info["SUPublicEDKey"] == key and info["SURequireSignedFeed"] is True
+                      and info["SUFeedURL"] == base + "/latest/download/appcast.xml", "Wrong bundled updater settings")
+
+          if not publish:
+              print(f"Verified all six assets for {tag}. Dry run only.")
+          else:
+              require(newer(source) == [tag] and not newer(legacy), "Only the first migration release can be published")
+              latest = api(source, "/latest")
+              require(latest["id"] == release["id"] and latest["tag_name"] == tag and
+                      {a["name"]: a["id"] for a in latest["assets"]} == {n: a["id"] for n, a in assets.items()},
+                      "Upstream latest changed")
+              require(api(legacy, "/latest")["tag_name"] == "v0.6.1", "Legacy latest must still be v0.6.1")
+              subprocess.run(["gh", "release", "create", tag, "--repo", legacy, "--latest",
+                              "--title", f"Audio Recorder {tag}", "--notes",
+                              f"Future releases and release notes are at https://github.com/{source}/releases/tag/{tag}.",
+                              *files], check=True)

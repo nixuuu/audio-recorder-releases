@@ -4,6 +4,9 @@
 
 <h1 align="center">Audio Recorder</h1>
 
+> **Audio Recorder has moved to [itsoltech/audio-recorder](https://github.com/itsoltech/audio-recorder).**
+> Get the [latest download](https://github.com/itsoltech/audio-recorder/releases/latest), [user guide](https://github.com/itsoltech/audio-recorder/blob/main/docs/guide.md) and [source code](https://github.com/itsoltech/audio-recorder) there. This repository stays online for updates from version 0.6.1 and earlier.
+
 <p align="center">
   Record one app, your microphone, or the system mix on Mac or Windows.<br>
   Save separate tracks and a mix in a single take.
@@ -11,7 +14,7 @@
 
 <p align="center">
   <strong>macOS 15+ (Apple silicon) · Windows 11 (x64)</strong><br>
-  <a href="https://github.com/nixuuu/audio-recorder-releases/releases/latest">Download the latest release</a> ·
+  <a href="https://github.com/itsoltech/audio-recorder/releases/latest">Download the latest release</a> ·
   <a href="#install">Install</a> ·
   <a href="#your-first-recording">First recording</a> ·
   <a href="#recordings-library">Recordings library</a> ·
@@ -33,14 +36,14 @@ In the **Studio interview** example above, the host’s microphone passes throug
 
 ## Install
 
-Open the [latest release](https://github.com/nixuuu/audio-recorder-releases/releases/latest) and choose the ZIP for your computer under **Assets**.
+Open the [latest release](https://github.com/itsoltech/audio-recorder/releases/latest) and choose the ZIP for your computer under **Assets**.
 
 | Platform | Download | Installation |
 | --- | --- | --- |
 | macOS 15 or later, Apple silicon | `-macos-arm64.zip` | Unzip the file, move **Audio Recorder.app** to **Applications** and open it. |
 | Windows 11, x64 | `-windows-x64.zip` | Extract the whole ZIP to a writable local folder. Keep **Licenses** beside **Audio Recorder.exe** and run the app as a standard user. |
 
-**Windows** may show an unknown publisher warning because the EXE has no Authenticode signature. The standalone EXE, XML and JSON assets serve the in-app updaters. GitHub’s **Source code** archives contain this guide and its images.
+**Windows** may show an unknown publisher warning because the EXE has no Authenticode signature. The standalone EXE, XML and JSON assets serve the in-app updaters. GitHub’s **Source code** archives in the new repository are for developers.
 
 On **macOS**, allow **Microphone** access for hardware inputs and **Screen & System Audio Recording** for app or system audio in **System Settings → Privacy & Security**. On **Windows**, allow desktop apps to access the microphone in **Settings → Privacy & security → Microphone**.
 
