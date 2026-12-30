@@ -16,6 +16,7 @@
   <a href="#your-first-recording">First recording</a> ·
   <a href="#recordings-library">Recordings library</a> ·
   <a href="#edit-a-recording">Edit a recording</a> ·
+  <a href="#startup-and-background">Startup and background</a> ·
   <a href="#updates">Updates</a>
 </p>
 
@@ -95,11 +96,19 @@ Studio Gain illustrates how an installed plug-in appears. Use trusted VST3 effec
 
 The library saves your edits and keeps playing the original file. Keep that file available. To share the edited audio, press **⌘E** on Mac or **Ctrl+E** on Windows and export the full edit or the selection as a new WAV, FLAC or Ogg Opus file.
 
+## Startup and background
+
+Open **Sessions → Settings → Startup and background**. Both switches are off by default. Turn on the first to open Audio Recorder when you sign in. Turn on both to start with just the menu bar or system tray icon. Signing in never starts a recording.
+
+- **Mac** — Turn on **Hide from the Dock when the last window closes**. Choose **Open Audio Recorder** from the waveform menu to bring back Sessions. macOS may ask you to approve **Open at login** in System Settings.
+- **Windows** — Turn on **Keep running in the system tray when Sessions closes**. Click the tray icon to reopen Sessions or right-click it for Recordings and Quit. If you move the portable EXE, enable **Open at sign-in** again from its new folder.
+
+Active sessions continue when you close the windows in background mode. Use **Quit** to exit the app completely.
+
 ## Updates
 
-Stop active sessions, wait for the last take to finish saving and close any recording editors.
+Open **Sessions → Settings → Automatically check for updates**. Choose **Hours** (use − and + to set 1–23 hours), **Daily**, **Weekly** or **Monthly**. Leave **Never** selected for manual checks only. Automatic checks run while the app is open, including in the background. A check due during recording or saving waits until the app is idle.
 
-- **Mac** — Choose **Audio Recorder → Check for Updates…**.
-- **Windows** — Choose **Sessions → Settings → Check for Updates…**. If an update is available, choose **Download and Restart**.
+When a new version is available, choose **Update…** in Sessions or **Later** to hide the notice until the next launch. Automatic checks fetch signed release information from GitHub. You decide when to download and install. Your recordings and sessions stay on your computer.
 
-Audio Recorder checks GitHub when you ask and verifies each update before installing it. Your recordings and sessions stay on your computer.
+Before updating, stop active sessions, wait for the last take to finish saving and close any recording editors. To check manually, choose **Sessions → Settings → Check for Updates…**. On Mac you can also use **Audio Recorder → Check for Updates…**. On Windows choose **Download and Restart** to confirm.
